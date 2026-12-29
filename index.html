@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Campus Safety Portal</title>
+<style>
+:root{--navy:#10243a;--blue:#1769aa;--cyan:#e8f4ff;--red:#d93636;--ink:#1d2b3a;--muted:#64748b;--bg:#f4f7fb;--white:#fff;--green:#16845b}
+*{box-sizing:border-box} body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+header{background:var(--navy);color:white;padding:18px max(5vw,20px);display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.brand{font-size:1.25rem;font-weight:700}.brand span{color:#7dd3fc}
+nav{display:flex;gap:18px;flex-wrap:wrap}nav a{color:#e5eef8;text-decoration:none;font-size:.95rem}nav a:hover{text-decoration:underline}
+.hero{background:linear-gradient(120deg,#12314f,#1769aa);color:white;padding:56px max(5vw,20px);display:grid;grid-template-columns:1.5fr 1fr;gap:30px;align-items:center}
+.hero h1{font-size:clamp(2rem,4vw,3.2rem);line-height:1.1;margin:0 0 14px}.hero p{max-width:620px;color:#e4f2ff}
+.hero-panel{background:#ffffff18;border:1px solid #ffffff40;border-radius:18px;padding:24px}.hero-panel strong{font-size:1.1rem}
+.btn{border:0;border-radius:9px;padding:12px 17px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}
+.btn-red{background:var(--red);color:white}.btn-blue{background:var(--blue);color:white}.btn-light{background:white;color:var(--navy)}
+main{max-width:1100px;margin:34px auto;padding:0 20px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin:34px 0 16px}
+h2{margin:0;color:var(--navy)}.muted{color:var(--muted);font-size:.93rem}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:white;border:1px solid #e3eaf2;border-radius:14px;padding:20px;box-shadow:0 5px 18px #19324a0a}
+.card h3{margin:0 0 7px;color:var(--navy)}.contact{font-size:1.25rem;font-weight:700;color:var(--blue);margin:8px 0}
+.sos-card{border:2px solid #ffd1d1;background:#fff8f8}.sos-card .btn{width:100%;text-align:center}
+form{display:grid;gap:13px}label{font-weight:700;font-size:.92rem}input,select,textarea{width:100%;padding:11px 12px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;background:white}textarea{min-height:105px;resize:vertical}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.full{grid-column:1/-1}.notice{background:#fff7e6;border-left:4px solid #e6a23c;padding:12px 14px;border-radius:7px;color:#694b12;font-size:.9rem}
+.success{display:none;background:#e8fff4;border:1px solid #9cdec1;color:#116344;padding:12px;border-radius:8px}
+footer{text-align:center;padding:28px 20px;color:#64748b;font-size:.9rem}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:38px;padding-bottom:38px}.grid{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.full{grid-column:auto}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">🛡️ Campus <span>Safety</span> Portal</div>
+  <nav><a href="#home">Home</a><a href="#emergency">Emergency Contacts</a><a href="#report">Report Incident</a><a href="#guidelines">Safety Tips</a></nav>
+</header>
+<section class="hero" id="home">
+  <div><h1>Your safety matters.<br>Help is one click away.</h1>
+    <p>A central place for students to find emergency contacts and submit campus safety concerns. In a real emergency, contact local emergency services immediately.</p>
+    <a class="btn btn-red" href="#emergency">View emergency contacts</a>
+    <a class="btn btn-light" href="#report">Report an incident</a>
+  </div>
+  <div class="hero-panel"><strong>Need urgent help?</strong><p>Use the emergency contacts listed below. The SOS button is a demonstration and does not send an alert to campus security.</p><a class="btn btn-red" href="tel:112">Call India Emergency – 112</a></div>
+</section>
+<main>
+  <div class="section-head" id="emergency"><div><h2>Emergency contacts</h2><div class="muted">Keep these numbers accessible. Confirm campus-specific numbers with your institution.</div></div></div>
+  <div class="grid">
+    <article class="card sos-card"><h3>🚨 India Emergency</h3><div class="contact">112</div><p class="muted">Pan-India emergency response number.</p><a class="btn btn-red" href="tel:112">Call 112</a></article>
+    <article class="card"><h3>🏫 Campus Security</h3><div class="contact">[Add campus number]</div><p class="muted">Replace this placeholder with your college security contact.</p></article>
+    <article class="card"><h3>🚑 Ambulance</h3><div class="contact">108</div><p class="muted">Ambulance service in many parts of India; availability may vary.</p><a class="btn btn-blue" href="tel:108">Call 108</a></article>
+  </div>
+
+  <div class="section-head" id="report"><div><h2>Report a safety concern</h2><div class="muted">Share enough detail for the authorised campus team to follow up.</div></div></div>
+  <div class="card">
+    <div class="notice">This is a front-end demonstration. Submissions are not transmitted or stored. Connect a secure backend and an authorised response team before real-world use. Do not use this form for an active emergency.</div><br>
+    <form id="incidentForm">
+      <div class="form-grid">
+        <div><label for="category">Incident type</label><select id="category" required><option value="">Select a category</option><option>Unsafe location / lighting</option><option>Harassment or bullying</option><option>Theft or property damage</option><option>Suspicious activity</option><option>Medical concern</option><option>Other</option></select></div>
+        <div><label for="place">Location on campus</label><input id="place" placeholder="e.g. Library entrance" required></div>
+        <div><label for="when">When did it happen?</label><input id="when" type="datetime-local"></div>
+        <div><label for="contact">Your contact (optional)</label><input id="contact" placeholder="Email or phone"></div>
+        <div class="full"><label for="details">Describe the concern</label><textarea id="details" placeholder="What happened? Include relevant details, but avoid sharing unnecessary sensitive information." required></textarea></div>
+        <div class="full"><label><input type="checkbox" id="anonymous" style="width:auto;margin-right:7px">I prefer to report anonymously (demo only)</label></div>
+      </div>
+      <button class="btn btn-blue" type="submit">Submit demo report</button>
+      <div class="success" id="success" role="status">Demo report prepared. No information was sent or saved.</div>
+    </form>
+  </div>
+
+  <div class="section-head" id="guidelines"><div><h2>Campus safety tips</h2><div class="muted">Simple steps that can help reduce risk.</div></div></div>
+  <div class="grid">
+    <article class="card"><h3>Stay aware</h3><p class="muted">Use well-lit routes, stay alert to your surroundings and follow campus advisories.</p></article>
+    <article class="card"><h3>Share your route</h3><p class="muted">When appropriate, let a trusted friend know your destination and expected arrival.</p></article>
+    <article class="card"><h3>Report hazards</h3><p class="muted">Tell campus staff about broken lights, damaged paths or other unsafe conditions.</p></article>
+  </div>
+</main>
+<footer>Campus Safety Portal · Student project prototype · Replace sample contacts and connect secure services before deployment.</footer>
+<script>
+document.getElementById('incidentForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  document.getElementById('success').style.display='block';
+  this.reset();
+});
+</script>
+</body>
+</html>
